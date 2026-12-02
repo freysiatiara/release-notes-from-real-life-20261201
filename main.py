@@ -29,6 +29,8 @@ def main():
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(line)
+    with open(path, "r", encoding="utf-8") as f:
+        assert f.read() == line, "written entry does not match"
     os.chmod(path, 0o644)
 
 
